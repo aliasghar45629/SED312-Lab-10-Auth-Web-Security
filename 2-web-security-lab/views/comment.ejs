@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Comments</title></head>
+<body>
+  <h2>Leave a Comment</h2>
+  <form method="POST" action="/comments/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <textarea name="comment"></textarea>
+    <button type="submit">Post</button>
+  </form>
+  <h3>Comments</h3>
+  <ul>
+    <% comments.forEach(c => { %>
+      <% if (vulnerable) { %>
+        <li><%- c.content %></li> <!-- raw output: vulnerable -->
+      <% } else { %>
+        <li><%= c.content %></li> <!-- escaped output: safe -->
+      <% } %>
+    <% }) %>
+  </ul>
+</body>
+</html>
